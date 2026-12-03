@@ -46,6 +46,6 @@ jobs:
         TAG="${{ github.event.release.tag_name }}"
         VERSION=${TAG#v}
         echo ">>>>>> build Docker image version ${VERSION}"
-        make docker-ghcr DOCKER=uhppoted/simulator:${VERSION}
+        make docker-dockerhub DOCKER=uhppoted/simulator:${VERSION}
         docker images
         docker push uhppoted/simulator:${VERSION}

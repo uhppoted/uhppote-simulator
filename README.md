@@ -165,7 +165,7 @@ Defaults to 'run' unless one of the commands below is specified:
 Supported options:
 - `--bind` IP _address:port_ on which to listen for requests
 - `--devices` directory path for device files
-- `--cards` number of cards allowed in internal controller cards lists. Valid sizes are from 0 to 20000.
+- `--cards` number of cards allowed in internal controller cards lists. Valid sizes are from 0 to 20000 (defaults to 64).
 - `--debug` enables verbose logging of requests and responses
 
 ## REST API

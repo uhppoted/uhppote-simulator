@@ -8,6 +8,7 @@
     - [x] unit tests
     - [x] CHANGELOG
     - [x] README
+    - [ ] update docker images
 
 ## To Be Done
 - [ ] Fix docker swagger
