@@ -2,13 +2,11 @@
 
 ## In Progress
 
-- [ ] [Configurable card capacity for simulated controllers](https://codeberg.org/uhppoted/uhppoted-simulator/issues/1)
-    - [x] rework CardsList as struct
-    - [x] --cards command line arg
-    - [x] unit tests
-    - [x] CHANGELOG
-    - [x] README
-    - [ ] update docker images
+- [x] [Configurable card capacity for simulated controllers](https://codeberg.org/uhppoted/uhppoted-simulator/issues/1)
+- [x] [Card swipe is granted outside the card's start and end dates](https://codeberg.org/uhppoted/uhppoted-simulator/issues/2)
+    - [x] Check card start/end date on _swipe_
+    - [x] Unit test
+
 
 ## To Be Done
 - [ ] Fix docker swagger

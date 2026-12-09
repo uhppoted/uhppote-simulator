@@ -49,6 +49,13 @@ func (s *UT0311L04) Swipe(cardNumber uint32, door uint8, direction entities.Dire
 			return false, nil
 		}
 
+		// ... card valid?
+		now := time.Now()
+		if !checkCardValidity(*card, now) {
+			swiped(0x01, false, entities.ReasonInvalidTimezone)
+			return false, nil
+		}
+
 		// PIN?
 		if card.PIN != 0 && card.PIN < 1000000 {
 			if PIN != card.PIN {
@@ -361,6 +368,13 @@ func (s *UT0311L04) Reset() (bool, error) {
 	s.add(event)
 
 	return true, nil
+}
+
+// Checks the card start/end dates
+func checkCardValidity(card entities.Card, now time.Time) bool {
+	date := types.Date(now)
+
+	return !date.Before(card.From) && !date.After(card.To)
 }
 
 // Builds list of linked time profiles and then checks each individual profile

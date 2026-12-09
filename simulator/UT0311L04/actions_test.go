@@ -9,6 +9,34 @@ import (
 	"codeberg.org/uhppoted/uhppoted-simulator/entities"
 )
 
+func TestCheckCardValidity(t *testing.T) {
+	tests := []struct {
+		date     time.Time
+		expected bool
+	}{
+		{time.Date(2026, time.December, 1, 0, 0, 0, 0, time.Local), false},
+		{time.Date(2026, time.December, 1, 23, 59, 59, 0, time.Local), false},
+		{time.Date(2026, time.December, 2, 0, 0, 0, 0, time.Local), true},
+		{time.Date(2026, time.December, 30, 23, 59, 59, 0, time.Local), true},
+		{time.Date(2026, time.December, 31, 0, 0, 0, 0, time.Local), false},
+	}
+
+	card := entities.Card{
+		CardNumber: 10058400,
+		From:       types.Date(time.Date(2026, time.December, 2, 0, 0, 0, 0, time.Local)),
+		To:         types.Date(time.Date(2026, time.December, 30, 0, 0, 0, 0, time.Local)),
+		Doors:      map[uint8]uint8{1: 1, 2: 1, 3: 1, 4: 1},
+		PIN:        0,
+		FirstCard:  entities.FirstCardPrivileges{},
+	}
+
+	for _, test := range tests {
+		if ok := checkCardValidity(card, test.date); ok != test.expected {
+			t.Errorf("card validity check error for start:%v, end:%v date:%v - expected:%v, got:%v", card.From, card.To, test.date.Format("2006-01-02 15:04:05"), test.expected, ok)
+		}
+	}
+}
+
 // |----|---------------------------------|-----------------------------------------------------------------------------|--------|
 // |    | controller                      | time profile                                                                | access |
 // |----|---------------------------------|-----------------------------------------------------------------------------|--------|
