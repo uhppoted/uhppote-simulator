@@ -6,7 +6,7 @@
 1. `--cards` command line to set size of internal cards lists.
 
 ### Updated
-1. Checked card start/end date on _swipe_.
+1. Checked card start/end dates on _swipe_.
 
 
 ## [0.9.1](https://codeberg.org/uhppoted/uhppoted-simulator/releases/tag/v0.9.1) - 2026-10-07
